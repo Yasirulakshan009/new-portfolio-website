@@ -50,6 +50,7 @@ import {
   SiIntellijidea,
   SiPycharm,
   SiBootstrap,
+  SiSupabase ,
 } from "react-icons/si";
 import { VscCode } from "react-icons/vsc";
 
@@ -213,6 +214,8 @@ const skills = [
     icon: SiFirebase,
     color: "#FFCA28",
   },
+
+  { name: "Supabase", category: "Database", icon: SiSupabase , color: "#3FCF8E" },
 
   { name: "React Native", category: "Mobile", icon: SiReact, color: "#61DAFB" },
   { name: "Expo", category: "Mobile", icon: SiExpo, color: "#FFFFFF" },
