@@ -83,9 +83,21 @@ const socials = [
     href: "https://github.com/Yasirulakshan009",
     Icon: FaGithub,
   },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/yasiru-lakshan-6549b6412/", Icon: FaLinkedin },
-  { label: "Facebook", href: "https://www.facebook.com/yasiru.lakshan.192670/", Icon: FaFacebook },
-  { label: "Instagram", href: "https://www.instagram.com/yasiii.iiiiiiii/", Icon: FaInstagram },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/yasiru-lakshan-6549b6412/",
+    Icon: FaLinkedin,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/yasiru.lakshan.192670/",
+    Icon: FaFacebook,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/yasiii.iiiiiiii/",
+    Icon: FaInstagram,
+  },
 ];
 
 const navLinks = [
@@ -108,7 +120,14 @@ const heroText = "DEVELOPER";
 const socialClass =
   "flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/[0.08] text-[#D8DCE8] shadow-[0_3px_15px_rgba(255,255,255,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/[0.14] hover:text-white hover:shadow-[0_0_18px_rgba(255,255,255,0.12)]";
 
-const skillTabs = ["All", "Frontend", "Backend", "Database", "Mobile", "Tools"];
+const skillTabs = [
+  "All",
+  "Frontend",
+  "Backend",
+  "Database",
+  "Mobile",
+  "Tools",
+] as const;
 
 // FIGMA LOGO
 function FigmaLogo({ className }: { className?: string }) {
@@ -219,6 +238,8 @@ const skills = [
   },
 ];
 
+type Skill = (typeof skills)[number];
+
 // PROJECTS
 const projects = [
   {
@@ -324,6 +345,9 @@ const projects = [
   },
 ];
 
+type Project = (typeof projects)[number];
+type SkillOffset = { x: number; y: number };
+
 // EDUCATION DATA
 const education = [
   {
@@ -356,14 +380,20 @@ const hubStates = {
 };
 
 // SKILL GRID
-function SkillGrid({ items, full, onDone }) {
-  const gridRef = useRef(null);
-  const cardEls = useRef([]);
-  const anchorRef = useRef(null);
+type SkillGridProps = {
+  items: Skill[];
+  full: boolean;
+  onDone?: () => void;
+};
+
+function SkillGrid({ items, full, onDone }: SkillGridProps) {
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const cardEls = useRef<(HTMLDivElement | null)[]>([]);
+  const anchorRef = useRef<HTMLDivElement | null>(null);
   const inView = useInView(anchorRef, { once: true, amount: 0.5 });
-  const [offs, setOffs] = useState(null);
+  const [offs, setOffs] = useState<SkillOffset[] | null>(null);
   const [hubY, setHubY] = useState(75);
-  const [phase, setPhase] = useState("wait");
+  const [phase, setPhase] = useState<keyof typeof hubStates>("wait");
 
   const reduce =
     typeof window !== "undefined" &&
@@ -506,8 +536,10 @@ function SkillGrid({ items, full, onDone }) {
 }
 
 // PROJECT SHOWCASE
-function ProjectShowcase({ project }) {
-  const ref = useRef(null);
+type ProjectShowcaseProps = { project: Project };
+
+function ProjectShowcase({ project }: ProjectShowcaseProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(ref, { once: true, amount: 0.15 });
 
   const ImageIcon = project.imageType === "mobile" ? Smartphone : Laptop;
@@ -1082,9 +1114,10 @@ function EducationReveal() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bgReady, setBgReady] = useState(false);
-  const [activeSkill, setActiveSkill] = useState("All");
+  const [activeSkill, setActiveSkill] =
+    useState<(typeof skillTabs)[number]>("All");
   const [introDone, setIntroDone] = useState(false);
-  const contactFormRef = useRef<HTMLFormElement>(null);
+  const contactFormRef = useRef<HTMLFormElement | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [contactStatus, setContactStatus] = useState<
     "success" | "error" | null
@@ -1198,7 +1231,6 @@ function App() {
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
-
         {menuOpen && (
           <div className="absolute left-0 top-[70px] flex w-full flex-col gap-5 border-b border-white/15 bg-[#080808]/95 px-7 py-7 shadow-[0_15px_30px_rgba(0,0,0,0.5)] backdrop-blur-2xl lg:hidden">
             {navLinks.map((link) => (
@@ -1427,9 +1459,7 @@ function App() {
           </motion.div>
         </div>
 
-        {/* SCROLL INDICATOR
-            mobile : bottom center, podi (buttons walata yatin, ekka lagunu nehe)
-            desktop: wam passe corner eke, nul line ekak + pulse (image eka udin yanne nehe) */}
+        {/* SCROLL INDICATOR */}
         <motion.button
           type="button"
           aria-label="Scroll down to the About section"
@@ -1447,7 +1477,6 @@ function App() {
             SCROLL DOWN
           </span>
 
-          {/* MOBILE: bounce wena chevrons */}
           <motion.span
             animate={{ y: [0, 3, 0], opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
@@ -1456,7 +1485,6 @@ function App() {
             <ChevronsDown size={14} className="text-[#35D6B0]" />
           </motion.span>
 
-          {/* DESKTOP: line + udin pahalata yana light pulse eka */}
           <span className="relative hidden h-16 w-px overflow-hidden bg-white/15 md:block">
             <motion.span
               animate={{ y: [-26, 66] }}
@@ -1485,7 +1513,6 @@ function App() {
 
         <div className="relative z-10 mx-auto max-w-[1200px]">
           <div className="grid items-center gap-10 md:grid-cols-[40%_60%] md:gap-0">
-            {/* LEFT */}
             <motion.div
               initial={{ opacity: 0, x: -35 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -1509,7 +1536,6 @@ function App() {
               </h2>
             </motion.div>
 
-            {/* RIGHT */}
             <motion.div
               initial={{ opacity: 0, x: 35 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -1663,7 +1689,6 @@ function App() {
         <div className="pointer-events-none absolute bottom-[10%] left-[-180px] h-[450px] w-[450px] bg-[radial-gradient(circle,rgba(53,214,176,0.05)_0%,transparent_65%)]" />
 
         <div className="relative z-10 mx-auto max-w-[1300px]">
-          {/* SECTION HEADING */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1688,14 +1713,12 @@ function App() {
             </p>
           </motion.div>
 
-          {/* PROJECT SHOWCASES */}
           <div className="mt-10 space-y-12 md:mt-12 md:space-y-16">
             {projects.map((project) => (
               <ProjectShowcase key={project.number} project={project} />
             ))}
           </div>
 
-          {/* GITHUB */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1732,7 +1755,6 @@ function App() {
         <div className="pointer-events-none absolute left-[-180px] top-[15%] h-[450px] w-[450px] bg-[radial-gradient(circle,rgba(53,214,176,0.06)_0%,transparent_65%)]" />
 
         <div className="relative z-10 mx-auto max-w-[1200px]">
-          {/* SECTION HEADING */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1952,6 +1974,7 @@ function App() {
           </div>
         </div>
       </section>
+
       {/* FOOTER */}
       <footer className="relative z-10 border-t border-white/10 bg-black/80 px-5 py-9 backdrop-blur-md md:px-10 md:py-10 lg:px-16">
         <style>{`
@@ -2052,19 +2075,18 @@ const pops = (n: number) => {
 };
 
 const SOUNDS: Record<number, () => void> = {
-  1: () => tone(800, 180, 0.3, 0.1), // dot එක වැටීම
-  2: () => tone(220, 50, 0.3, 0.45, "triangle", 0.4), // I වැටීම
-  3: () => tone(220, 900, 0.35), // jump
-  4: () => pops(2), // RU
-  5: () => pops(3), // YAS
-  6: () => tone(900, 150, 0.25), // dot නැති වීම
+  1: () => tone(800, 180, 0.3, 0.1),
+  2: () => tone(220, 50, 0.3, 0.45, "triangle", 0.4),
+  3: () => tone(220, 900, 0.35),
+  4: () => pops(2),
+  5: () => pops(3),
+  6: () => tone(900, 150, 0.25),
   7: () =>
-    heroText.split("").forEach(
-      (
-        _,
-        i // DEVELOPER
-      ) => tone(400 + i * 70, 400 + i * 70, 0.08, i * 0.05, "square", 0.06)
-    ),
+    heroText
+      .split("")
+      .forEach((_, i) =>
+        tone(400 + i * 70, 400 + i * 70, 0.08, i * 0.05, "square", 0.06)
+      ),
 };
 
 const finale = () => {
@@ -2085,7 +2107,6 @@ function Intro({
   const [step, setStep] = useState(0);
   const [target, setTarget] = useState<Target | null>(null);
 
-  // 1) හැමදේම load කරලා, ඊට පස්සේ animation එක පටන් ගන්නවා
   useEffect(() => {
     let alive = true;
     let count = 0;
@@ -2143,12 +2164,10 @@ function Intro({
 
   useEffect(() => SOUNDS[step]?.(), [step]);
 
-  // home එකට යද්දී sound එක
   useEffect(() => {
     if (target) tone(120, 900, 0.9, 0, "sawtooth", 0.07);
   }, [target]);
 
-  // 2) home එකේ DEVELOPER තියෙන තැන හොයාගන්නවා
   useEffect(() => {
     if (step !== 8) return;
     onReveal();
@@ -2300,7 +2319,6 @@ function Intro({
               <Chrome c="I" />
             </motion.span>
 
-            {/* රවුම: scale එකෙන් ඇද නොවෙන්න */}
             <span
               className="absolute -bottom-[0.3em] left-1/2 -ml-[0.11em] h-[0.22em] w-[0.22em]"
               style={{
