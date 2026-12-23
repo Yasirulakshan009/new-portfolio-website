@@ -50,7 +50,7 @@ import {
   SiIntellijidea,
   SiPycharm,
   SiBootstrap,
-  SiSupabase ,
+  SiSupabase,
 } from "react-icons/si";
 import { VscCode } from "react-icons/vsc";
 
@@ -215,7 +215,12 @@ const skills = [
     color: "#FFCA28",
   },
 
-  { name: "Supabase", category: "Database", icon: SiSupabase , color: "#3FCF8E" },
+  {
+    name: "Supabase",
+    category: "Database",
+    icon: SiSupabase,
+    color: "#3FCF8E",
+  },
 
   { name: "React Native", category: "Mobile", icon: SiReact, color: "#61DAFB" },
   { name: "Expo", category: "Mobile", icon: SiExpo, color: "#FFFFFF" },
@@ -248,15 +253,21 @@ const projects = [
   {
     number: "01",
     name: "FitLife",
-    subtitle: "AI FITNESS & NUTRITION PLATFORM",
-    category: "MOBILE APPLICATION",
+    subtitle: "AI-POWERED FITNESS & NUTRITION APP",
+    category: "FULL-STACK MOBILE APPLICATION (ACADEMIC PROJECT)",
     description:
-      "A cross-platform fitness and nutrition application that helps users understand their eating habits, manage personalized health goals, and track their body progress through AI-powered features.",
-    image: "/images/projects/fitlife.png",
+      "A cross-platform fitness and nutrition app that uses AI to track your meals, nutrition and body progress, with a meal and body progress history",
+    problem:
+      "Tracking daily food intake, nutritional values, and body progress manually can be difficult.",
+    solution:
+      "One app that records every meal, its nutrition and your body progress, and keeps the history of everything.",
+    role: "Designed, developed & tested solo (Full-Stack).",
+    image: "/images/projects/fitlife.webp",
     imageType: "mobile",
     reverse: false,
     github: "https://github.com/Yasirulakshan009/FitLife-Mobile-app",
     live: "https://expo.dev/accounts/yasirulakshan_009/projects/FitLife/builds/86cf2efa-23bf-4806-8710-7d2847be46b9",
+    liveLabel: "DOWNLOAD APK",
     technologies: [
       "React Native",
       "Expo",
@@ -264,18 +275,14 @@ const projects = [
       "Firebase",
       "Redux Toolkit",
       "Gemini AI",
+      "Cloudflare Workers",
     ],
     features: [
       "AI Food Scanner",
-      "Food Photo Recognition",
-      "Meal Photo Logging",
-      "Calorie Tracking",
-      "Protein & Macro Tracking",
-      "Personalized Nutrition Goals",
+      "Calorie & Macro Tracking",
+      "Personalized Goals",
       "AI Meal Recommendations",
-      "Daily Food Diary",
-      "Water Intake Tracking",
-      "3D Body Avatar",
+      "Food & Progress History",
       "Body Progress Tracking",
     ],
   },
@@ -283,14 +290,21 @@ const projects = [
     number: "02",
     name: "Cab Rental",
     subtitle: "COMPLETE CAB RENTAL MANAGEMENT SYSTEM",
-    category: "FULL-STACK WEB APPLICATION",
+    category: "FULL-STACK WEB APPLICATION (ACADEMIC PROJECT)",
     description:
-      "A complete cab rental management system with a dedicated administration dashboard. Administrators can manage the entire platform, including vehicles, customers, bookings, rental operations, payments, and business activities through a centralized web interface.",
-    image: "/images/projects/cab-rental.png",
+      "A configurable cab rental platform with a modern customer website and a full admin panel. Any rental business can use it and manage the website content from the admin side.",
+    problem:
+      "Many rental businesses manage vehicles and bookings manually, and customers have no easy way to see which vehicles are available.",
+    solution:
+      "A customer website to explore vehicles, plus an admin panel to manage rentals and update the site, reusable by any cab rental business.",
+    role: "Designed, developed & tested solo (Full-Stack).",
+    image: "/images/projects/cab-rental.webp",
     imageType: "laptop",
     reverse: true,
     github:
       "https://github.com/Yasirulakshan009/Configurable-Cab-Rental-Management-System",
+    live: "",
+    liveLabel: "",
     technologies: [
       "Java",
       "Spring Boot",
@@ -300,30 +314,32 @@ const projects = [
       "REST API",
     ],
     features: [
-      "Complete Admin Dashboard",
-      "Centralized System Management",
-      "Vehicle Management",
-      "Fleet Management",
-      "Customer Management",
-      "Booking Management",
-      "Rental Management",
-      "Payment Management",
-      "Revenue Tracking",
-      "Secure Admin Access",
+      "Modern Customer Website",
+      "Full Admin Panel",
+      "Configurable for Any Business",
+      "Vehicle & Fleet Management",
+      "Booking & Rental Management",
+      "Payments & Revenue Tracking",
     ],
   },
   {
     number: "03",
     name: "StudyHub",
     subtitle: "AI-POWERED STUDENT RESOURCE PLATFORM",
-    category: "FULL-STACK WEB APPLICATION",
+    category: "FULL-STACK WEB APPLICATION - MERN (ACADEMIC PROJECT)",
     description:
-      "A collaborative learning platform where students can share and discover educational resources. StudyHub combines resource management, AI-powered PDF summarization, and real-time communication to create a connected learning environment.",
-    image: "/images/projects/studyhub.png",
+      "A student platform to upload, find and share notes by module and subcategory, with free PDF viewing and downloads, AI summaries and private chat.",
+    problem:
+      "Students share module notes in WhatsApp and Telegram groups, so older notes are hard to scroll back and find.",
+    solution:
+      "One searchable place where notes are organised by module and subcategory, and students can contact uploaders through private chat",
+    role: "Designed, developed & tested solo (Full-Stack).",
+    image: "/images/projects/studyhub.webp",
     imageType: "laptop",
     reverse: false,
     github: "https://github.com/Yasirulakshan009/studyhub-web",
     live: "https://my-studyhub-platform.netlify.app/",
+    liveLabel: "LIVE PROJECT",
     technologies: [
       "React",
       "TypeScript",
@@ -334,16 +350,12 @@ const projects = [
       "Socket.IO",
     ],
     features: [
-      "Student Authentication",
-      "Learning Resource Upload",
-      "Resource Sharing",
-      "Resource Discovery",
-      "AI PDF Summarization",
-      "Real-Time Chat System",
-      "Student Communication",
-      "Admin Resource Review",
-      "Resource Approval",
-      "Resource Rejection",
+      "Module-Wise Note Categories",
+      "Quick Note Search",
+      "Free PDF View & Download",
+      "Private Chat with Uploaders",
+      "AI PDF Summaries",
+      "Admin Note Approval",
     ],
   },
 ];
@@ -620,6 +632,28 @@ function ProjectShowcase({ project }: ProjectShowcaseProps) {
         {project.description}
       </p>
 
+      {/* PROBLEM + SOLUTION + ROLE */}
+      <div className="mt-3 max-w-xl space-y-1 border-l-2 border-[#35D6B0]/40 pl-3 text-[11px] leading-6 text-gray-300 sm:text-xs">
+        {project.problem && (
+          <p>
+            <span className="font-bold text-[#35D6B0]">Problem: </span>
+            {project.problem}
+          </p>
+        )}
+        {project.solution && (
+          <p>
+            <span className="font-bold text-[#35D6B0]">Solution: </span>
+            {project.solution}
+          </p>
+        )}
+        {project.role && (
+          <p>
+            <span className="font-bold text-[#35D6B0]">My Role: </span>
+            {project.role}
+          </p>
+        )}
+      </div>
+
       {/* KEY FEATURES */}
       <div className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
         {project.features.map((feature) => (
@@ -673,8 +707,14 @@ function ProjectShowcase({ project }: ProjectShowcaseProps) {
             rel="noreferrer"
             className="group inline-flex items-center gap-2 rounded-full border border-[#35D6B0]/50 bg-[#35D6B0]/10 px-4 py-2.5 text-[10px] font-bold tracking-wide text-[#35D6B0] transition-all duration-300 hover:border-[#35D6B0] hover:bg-[#35D6B0] hover:text-black hover:shadow-[0_0_20px_rgba(53,214,176,0.2)] sm:px-5 sm:text-xs"
           >
-            <Globe size={15} />
-            LIVE PROJECT
+            {project.liveLabel === "DOWNLOAD APK" ? (
+              <Download size={15} />
+            ) : (
+              <Globe size={15} />
+            )}
+
+            {project.liveLabel || "LIVE PROJECT"}
+
             <ArrowUpRight
               size={14}
               className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -1443,8 +1483,8 @@ function App() {
 
             <div className="mt-4 flex items-center justify-center gap-3">
               <a
-                href="/Yasiru_Lakshan_CV.pdf"
-                download="Yasiru_Lakshan_CV.pdf"
+                href="/Yasiru-Lakshan-CV.pdf"
+                download="Yasiru-Lakshan-CV.pdf"
                 className="flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white/85 backdrop-blur-xl transition-all duration-300 hover:bg-white/[0.12] hover:text-white"
               >
                 Download CV
@@ -2368,7 +2408,33 @@ function Intro({
         </div>
       )}
 
-      {/* HOME එකට යනවා */}
+      {/* SKIP BUTTON */}
+      {started && !target && (
+        <div className="absolute inset-x-0 bottom-10 z-10 flex justify-center">
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.5, ease: "easeOut" }}
+            onClick={() => {
+              ac?.close();
+              ac = new AudioContext();
+              finale();
+              onLand();
+            }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.96 }}
+            className="group flex items-center gap-3 rounded-full border border-[#35D6B0]/50 bg-[#35D6B0]/[0.08] px-6 py-3 text-[10px] font-semibold tracking-[0.25em] text-[#35D6B0] shadow-[0_0_18px_rgba(53,214,176,0.15)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-[#35D6B0]/80 hover:bg-[#35D6B0]/15 hover:shadow-[0_0_30px_rgba(53,214,176,0.3)] active:scale-95"
+          >
+            <span>SKIP INTRO</span>
+            <span className="text-[#35D6B0] transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </motion.button>
+        </div>
+      )}
+
+      {/* HOME */}
       {target && (
         <motion.div
           className="absolute"
